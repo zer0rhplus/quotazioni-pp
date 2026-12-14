@@ -123,7 +123,8 @@ def leggi(file):
 
 
 def scrivi(file, prezzi):
-    righe = [{"date": d, "close": prezzi[d]} for d in sorted(prezzi)]
+    # sempre con i decimali: PP rifiuta i prezzi interi (es. 100 invece di 100.0)
+    righe = [{"date": d, "close": float(prezzi[d])} for d in sorted(prezzi)]
     file.write_text(json.dumps(righe, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
